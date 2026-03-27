@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.qkart'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Selenium
+    implementation 'org.seleniumhq.selenium:selenium-java:4.20.0'
+
+    // TestNG
+    implementation 'org.testng:testng:7.9.0'
+
+    // Extent Reports
+    implementation 'com.aventstack:extentreports:5.1.1'
+
+    // Apache POI (Excel)
+    implementation 'org.apache.poi:poi:5.2.5'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+}
+
+test {
+    useTestNG()
+
+    systemProperty "headless", System.getProperty("headless")
+    systemProperty "group", System.getProperty("group")
+}

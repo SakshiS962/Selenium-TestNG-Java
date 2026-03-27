@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                url: 'https://github.com/SakshiS962/Selenium-TestNG-Java.git'
+            }
+        }
+
+        stage('Build & Test') {
+            steps {
+                sh './gradlew clean test -Dheadless=true -Dgroup=smoke'
+            }
+        }
+    }
+
+    post {
+
+        always {
+            archiveArtifacts artifacts: 'test-output/**, build/reports/**', allowEmptyArchive: true
+        }
+
+        failure {
+            echo 'Test Failed ❌'
+        }
+
+        success {
+            echo 'Test Passed ✅'
+        }
+    }
+}

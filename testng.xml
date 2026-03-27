@@ -1,0 +1,15 @@
+<suite name="Suite" parallel="methods" thread-count="2">
+
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="tests.SampleTest"/>
+        </classes>
+    </test>
+
+</suite>
